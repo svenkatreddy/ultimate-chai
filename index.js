@@ -1,10 +1,15 @@
-const chai = require('chai');
-const chaiAsPromised = require("chai-as-promised");
-const sinonChai = require('sinon-chai');
-const dirtyChai = require('dirty-chai');
+import * as chai from 'chai';
+import chaiAsPromised from 'chai-as-promised';
+import sinonChai from 'sinon-chai';
+import dirtyChai from 'dirty-chai';
 
 chai.use(chaiAsPromised);
 chai.use(sinonChai);
 chai.use(dirtyChai);
 
-module.exports = chai;
+export const expect = chai.expect;
+export const assert = chai.assert;
+export const should = chai.should;
+export const use = chai.use;
+
+export default chai;

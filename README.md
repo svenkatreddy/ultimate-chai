@@ -1,11 +1,11 @@
 # ultimate-chai
-[![Build Status](https://travis-ci.org/svenkatreddy/ultimate-chai.svg?branch=master)](https://travis-ci.org/svenkatreddy/ultimate-chai)
+[![CI](https://github.com/svenkatreddy/ultimate-chai/actions/workflows/ci.yml/badge.svg)](https://github.com/svenkatreddy/ultimate-chai/actions/workflows/ci.yml)
 
 [![NPM](https://nodei.co/npm/ultimate-chai.png?stars=true)](https://nodei.co/npm/ultimate-chai/)
 
 chai with sinon-chai, dirty-chai, chai-as-promised with mixed features
 
-Now supports Chai 4.x
+Now supports Chai 6.x
 
 ## Install
 ```
@@ -13,16 +13,24 @@ npm install ultimate-chai --save-dev
 ```
 
 ## Usage
+ultimate-chai 5 is ESM only, matching Chai 6. Use `import`, not `require`.
 ```
-const chai = require('ultimate-chai');
+import chai from 'ultimate-chai';
 const expect = chai.expect;
 expect(true).to.be.true();
 ```
 (or)
 ```
-const expect = require('ultimate-chai').expect;
+import { expect } from 'ultimate-chai';
 expect(true).to.be.true();
 ```
+
+## Migrating from 4.x
+- Version 5 is a breaking release. The package is now ESM only (`"type": "module"`), so CommonJS `require('ultimate-chai')` no longer works. Convert call sites to `import`, or stay on 4.x.
+- Bundled plugins moved to their current majors: chai 6, chai-as-promised 8, dirty-chai 3 and sinon-chai 4. Assertion syntax is unchanged.
+- `sinon` is no longer bundled as a runtime dependency. It is a peer dependency now, so install the Sinon version your project already uses (`npm install --save-dev sinon` if you do not have it yet).
+- The `license` field now says Apache-2.0, matching the LICENSE file that has shipped with the package all along. The old ISC value in package.json was wrong.
+- Node 20 or newer is required.
 
 # Dirty Chai Assertions
 

@@ -1,6 +1,7 @@
-const chai = require('chai');
+import * as chai from 'chai';
+import sinon from 'sinon';
+
 const expect = chai.expect;
-const sinon = require('sinon');
 
 
 describe('index.js', () => {
