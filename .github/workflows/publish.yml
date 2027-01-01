@@ -23,7 +23,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - name: Check tag matches package version
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
           version="$(node -p "require('./package.json').version")"
-          test "$GITHUB_REF_NAME" = "v$version"
+          test "$RELEASE_TAG" = "v$version"
       - run: npm publish --provenance --access public
