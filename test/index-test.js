@@ -1,6 +1,7 @@
-const ultimateChai = require('../');
+import ultimateChai from '../index.js';
+import sinon from 'sinon';
+
 const expect = ultimateChai.expect;
-const sinon = require('sinon');
 
 
 describe('index.js', () => {
